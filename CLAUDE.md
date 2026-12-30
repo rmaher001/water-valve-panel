@@ -5,8 +5,8 @@ This repo is the source of truth for the ESPHome firmware on the garage water va
 ## Deploy flow
 
 Production deploy goes through the private ESPHome config monorepo (holds this device's thin wrapper; location in internal notes):
-1. Edit + commit YAML here; push to `origin/main`.
-2. Tag a release: `git tag vX.Y.Z && git push --tags`.
+1. Edit the YAML on a branch, commit, push it, `gh pr create`, then `gh pr merge --auto --rebase`: `main` takes no direct push, and GitHub merges by itself when the check `test` (it builds the firmware, `tests/build.yaml`) is green.
+2. When the pull request shows MERGED: `git switch main && git pull --ff-only`, then tag the release: `git tag vX.Y.Z && git push --tags`.
 3. In the monorepo's `water-valve-panel.yaml` wrapper, bump the github:// URL ref to the new tag.
 4. Commit + push the monorepo.
 5. Run the deploy script on HA (force-syncs wrappers to `/config/esphome/`). The agent runs this via the HA service call — no manual step needed.

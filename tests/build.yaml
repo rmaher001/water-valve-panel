@@ -1,0 +1,20 @@
+# Builds src/main.yaml the way a device's own YAML includes it. Only for the check `test`: every value is a stand-in.
+substitutions:
+  friendly_name: Water Valve Panel
+
+esphome:
+  name: water-valve-panel-test
+
+packages:
+  water_valve_panel: !include ../src/main.yaml
+
+api:
+  id: ha_api
+
+ota:
+  - platform: esphome
+    password: stand-in
+
+wifi:
+  ssid: stand-in
+  password: stand-in
