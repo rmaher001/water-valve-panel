@@ -942,3 +942,5 @@ script:
           char buf[12];
           snprintf(buf, sizeof(buf), "%d:%02d%c", h, t.minute, t.hour < 12 ? 'a' : 'p');
           lv_label_set_text(id(time_label), buf);
+
+red_on_purpose: true
