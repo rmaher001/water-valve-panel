@@ -1,0 +1,1 @@
+{"test": ["uv", "run", "--no-project", "--python", "3.13", "--with-requirements", "requirements-test.txt", "esphome", "config", "tests/build.yaml"], "deploy": "none"}
